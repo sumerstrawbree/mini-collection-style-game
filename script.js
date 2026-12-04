@@ -1,35 +1,31 @@
-//Move the catcher with the left and right arrow keys to catch the falling objects. 
-
 /* VARIABLES */
-let catcher, fallingObject;
-
-/* PRELOAD LOADS FILES */
-function preload(){
-  
-}
+let sprite1, sprite2, sprite3;
 
 /* SETUP RUNS ONCE */
 function setup() {
   createCanvas(400,400);
-  background(224,224,224);
+  background(255,255,237);
   
-  //Create catcher 
-  catcher = new Sprite(200,380,100,20);
-  catcher.color = color(95,158,160);
+  // Create the first sprite 
+  sprite1 = new Sprite(200,50,50,50);
+  sprite1.color = color("grey");
+  sprite1.vel.x = 2;
   
-  //Create falling object
-  fallingObject = new Sprite(100,0,10);
-  fallingObject.color = color(0,128,128);
+  // Create the second sprite
+  sprite2 = new Sprite(50,350,50,50);
+  sprite2.color = color("teal");
+  sprite2.move(200, 'upRight', 3);
 
+  //Create the third sprite
+  sprite3 = new Sprite(350,350,50,50);
+  sprite3.color = color("pink");
 }
 
 /* DRAW LOOP REPEATS */
 function draw() {
-  
-  // Draw directions to screen
-  fill(0);
-  textSize(12);
-  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nobjects.", width-100, 20);
+  background(255,255,237);
 
-  
+  if(mouse.presses()){
+    sprite3.moveTo(mouse, 5);
+  }  
 }
